@@ -1,0 +1,15 @@
+{
+  "meta.title": "Toast",
+  "meta.description": "Briefly shows the result of an action.",
+  "props.open": "Whether visible.",
+  "props.message": "Message.",
+  "props.type": "Semantic type.",
+  "props.duration": "Auto close delay in ms; 0 disables.",
+  "props.closable": "Whether closable.",
+  "props.closeLabel": "Accessible close label.",
+  "events.update:open": "Emitted when visibility changes.",
+  "events.close": "Emitted on close.",
+  "slots.default": "Custom content.",
+  "examples.BasicDemo": "Basic usage",
+  "props.appendTo": "Mount target; defaults to the global overlay container."
+}

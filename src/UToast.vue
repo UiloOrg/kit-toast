@@ -99,6 +99,6 @@ onBeforeUnmount(clear);
   color: var(--uilo-color-text-secondary);
   cursor: pointer;
   font-size: var(--uilo-font-size-16);
-  line-height: 1;
+  line-height: var(--uilo-line-height-none);
 }
 </style>

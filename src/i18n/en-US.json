@@ -11,5 +11,7 @@
   "events.close": "Emitted on close.",
   "slots.default": "Custom content.",
   "examples.BasicDemo": "Basic usage",
-  "props.appendTo": "Mount target; defaults to the global overlay container."
+  "props.appendTo": "Mount target; defaults to the global overlay container.",
+  "props.position": "Placement of the toast.",
+  "events.closed": "Emitted after the leave transition."
 }

@@ -1,5 +1,6 @@
+import { UiloConfigProvider, enUS } from '@uilo/kit-config';
 import { mount } from '@vue/test-utils';
-import { nextTick } from 'vue';
+import { h, nextTick } from 'vue';
 import { describe, expect, it } from 'vitest';
 
 import { UToast, showToast } from '../src';
@@ -10,6 +11,23 @@ describe('UToast', () => {
     await nextTick();
     expect(document.body.textContent).toContain('已保存');
     wrapper.unmount();
+  });
+
+  it('关闭按钮使用内置本地化名称', async () => {
+    const zh = mount(UToast, { props: { open: true, closable: true } });
+    await nextTick();
+    expect(document.body.querySelector('.u-toast__close')?.getAttribute('aria-label')).toBe('关闭');
+    zh.unmount();
+
+    const en = mount(UiloConfigProvider, {
+      props: { config: { locale: enUS, localeName: 'en-US' } },
+      slots: { default: () => h(UToast, { open: true, closable: true }) },
+    });
+    await nextTick();
+    expect(document.body.querySelector('.u-toast__close')?.getAttribute('aria-label')).toBe(
+      'Close',
+    );
+    en.unmount();
   });
 
   it('关闭时回传状态', async () => {
@@ -33,5 +51,15 @@ describe('showToast', () => {
     handle.close();
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(target.querySelector('.u-toast')).toBeNull();
+  });
+});
+
+describe('inline 预览', () => {
+  it('内联渲染在文档流中而非 body', async () => {
+    const wrapper = mount(UToast, { props: { inline: true, open: false, message: '已保存' } });
+    await nextTick();
+    expect(wrapper.find('.u-toast.is-inline').exists()).toBe(true);
+    expect(document.body.querySelector('.u-toast')).toBeNull();
+    wrapper.unmount();
   });
 });

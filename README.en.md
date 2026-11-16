@@ -6,17 +6,12 @@ Briefly shows the result of an action.
 
 - Category：Feedback
 - Since：0.1.0
+- Repository：[UiloOrg/kit-toast](https://github.com/UiloOrg/kit-toast)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-toast
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-toast/style.css';
 ```
 
 ## Usage
@@ -35,19 +30,24 @@ const open = ref(true);
 </template>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop          | Type            | Default  | Description                                             |
-| ------------- | --------------- | -------- | ------------------------------------------------------- |
-| `appendTo?`   | `OverlayTarget` | `—`      | Mount target; defaults to the global overlay container. |
-| `open?`       | `boolean`       | `false`  | Whether visible.                                        |
-| `message?`    | `string`        | `—`      | Message.                                                |
-| `type?`       | `ToastType`     | `'info'` | Semantic type.                                          |
-| `duration?`   | `number`        | `3000`   | Auto close delay in ms; 0 disables.                     |
-| `closable?`   | `boolean`       | `false`  | Whether closable.                                       |
-| `closeLabel?` | `string`        | `—`      | Accessible close label.                                 |
+| Prop          | Type            | Default                   | Description                                                       |
+| ------------- | --------------- | ------------------------- | ----------------------------------------------------------------- |
+| `appendTo?`   | `OverlayTarget` | `—`                       | Mount target; defaults to the global overlay container.           |
+| `inline?`     | `boolean`       | `false`                   | Render inline in the document flow for docs or embedded previews. |
+| `open?`       | `boolean`       | `false`                   | Whether visible.                                                  |
+| `message?`    | `string`        | `—`                       | Message.                                                          |
+| `type?`       | `ToastType`     | `'info'`                  | Semantic type.                                                    |
+| `duration?`   | `number`        | `3000`                    | Auto close delay in ms; 0 disables.                               |
+| `closable?`   | `boolean`       | `false`                   | Whether closable.                                                 |
+| `closeLabel?` | `string`        | `内置“关闭”（随 locale）` | Accessible close label.                                           |
 
 ### Events
 
@@ -61,7 +61,3 @@ const open = ref(true);
 | Slot      | Description     |
 | --------- | --------------- |
 | `default` | Custom content. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage

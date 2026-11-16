@@ -1,7 +1,7 @@
 import { UiloConfigProvider, enUS } from '@uilo/kit-config';
 import { mount } from '@vue/test-utils';
 import { h, nextTick } from 'vue';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { UToast, showToast } from '../src';
 
@@ -49,13 +49,13 @@ describe('showToast', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(target.querySelector('.u-toast')).not.toBeNull();
     handle.close();
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(target.querySelector('.u-toast')).toBeNull();
+    await vi.waitFor(() => expect(target.querySelector('.u-toast')).toBeNull());
   });
 });
 
 describe('inline 预览', () => {
   it('内联渲染在文档流中而非 body', async () => {
+    document.body.innerHTML = '';
     const wrapper = mount(UToast, { props: { inline: true, open: false, message: '已保存' } });
     await nextTick();
     expect(wrapper.find('.u-toast.is-inline').exists()).toBe(true);

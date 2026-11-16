@@ -6,17 +6,12 @@
 
 - 分类：反馈
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-toast](https://github.com/UiloOrg/kit-toast)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-toast
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-toast/style.css';
 ```
 
 ## 使用
@@ -35,19 +30,24 @@ const open = ref(true);
 </template>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+
 ## API
 
 ### 属性
 
-| 属性          | 类型            | 默认值   | 说明                                  |
-| ------------- | --------------- | -------- | ------------------------------------- |
-| `appendTo?`   | `OverlayTarget` | `—`      | 挂载位置；默认使用全局 overlay 容器。 |
-| `open?`       | `boolean`       | `false`  | 是否显示。                            |
-| `message?`    | `string`        | `—`      | 提示内容。                            |
-| `type?`       | `ToastType`     | `'info'` | 语义类型。                            |
-| `duration?`   | `number`        | `3000`   | 自动关闭毫秒数，0 表示不自动关闭。    |
-| `closable?`   | `boolean`       | `false`  | 是否显示关闭按钮。                    |
-| `closeLabel?` | `string`        | `—`      | 关闭按钮的可访问名称。                |
+| 属性          | 类型            | 默认值                    | 说明                                       |
+| ------------- | --------------- | ------------------------- | ------------------------------------------ |
+| `appendTo?`   | `OverlayTarget` | `—`                       | 挂载位置；默认使用全局 overlay 容器。      |
+| `inline?`     | `boolean`       | `false`                   | 内联渲染在文档流中，用于文档或嵌入式预览。 |
+| `open?`       | `boolean`       | `false`                   | 是否显示。                                 |
+| `message?`    | `string`        | `—`                       | 提示内容。                                 |
+| `type?`       | `ToastType`     | `'info'`                  | 语义类型。                                 |
+| `duration?`   | `number`        | `3000`                    | 自动关闭毫秒数，0 表示不自动关闭。         |
+| `closable?`   | `boolean`       | `false`                   | 是否显示关闭按钮。                         |
+| `closeLabel?` | `string`        | `内置“关闭”（随 locale）` | 关闭按钮的可访问名称。                     |
 
 ### 事件
 
@@ -61,7 +61,3 @@ const open = ref(true);
 | 插槽      | 说明         |
 | --------- | ------------ |
 | `default` | 自定义内容。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法

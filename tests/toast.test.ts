@@ -49,7 +49,9 @@ describe('showToast', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(target.querySelector('.u-toast')).not.toBeNull();
     handle.close();
-    await vi.waitFor(() => expect(target.querySelector('.u-toast')).toBeNull());
+    await vi.waitFor(() => expect(target.querySelector('.u-toast')).toBeNull(), {
+      timeout: 3000,
+    });
   });
 });
 

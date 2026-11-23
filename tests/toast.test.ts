@@ -1,9 +1,14 @@
 import { UiloConfigProvider, enUS } from '@uilo/kit-config';
 import { mount } from '@vue/test-utils';
 import { h, nextTick } from 'vue';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { UToast, showToast } from '../src';
+
+afterEach(() => {
+  vi.useRealTimers();
+  document.body.innerHTML = '';
+});
 
 describe('UToast', () => {
   it('显示内容', async () => {
@@ -28,6 +33,40 @@ describe('UToast', () => {
       'Close',
     );
     en.unmount();
+  });
+
+  it('默认悬停暂停，移出后按剩余时间继续', async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(UToast, {
+      global: { stubs: { teleport: true } },
+      props: { open: true, message: '提示', duration: 1000 },
+    });
+    await nextTick();
+    vi.advanceTimersByTime(600);
+    await wrapper.find('.u-toast__content').trigger('mouseenter');
+    vi.advanceTimersByTime(5000);
+    expect(wrapper.emitted('update:open')).toBeUndefined();
+    await wrapper.find('.u-toast__content').trigger('mouseleave');
+    vi.advanceTimersByTime(399);
+    expect(wrapper.emitted('update:open')).toBeUndefined();
+    vi.advanceTimersByTime(1);
+    expect(wrapper.emitted('update:open')?.[0]).toEqual([false]);
+    wrapper.unmount();
+    vi.useRealTimers();
+  });
+
+  it('pauseOnHover=false 时悬停不暂停', async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(UToast, {
+      global: { stubs: { teleport: true } },
+      props: { open: true, message: '提示', duration: 1000, pauseOnHover: false },
+    });
+    await nextTick();
+    await wrapper.find('.u-toast__content').trigger('mouseenter');
+    vi.advanceTimersByTime(1000);
+    expect(wrapper.emitted('update:open')?.[0]).toEqual([false]);
+    wrapper.unmount();
+    vi.useRealTimers();
   });
 
   it('关闭时回传状态', async () => {
@@ -55,13 +94,60 @@ describe('showToast', () => {
   });
 });
 
+describe('toast 堆叠', () => {
+  it('多个 showToast 按高度与层级堆叠', async () => {
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const handles = [
+      showToast({ message: '第一条', duration: 0, appendTo: target }),
+      showToast({ message: '第二条', duration: 0, appendTo: target }),
+      showToast({ message: '第三条', duration: 0, appendTo: target }),
+    ];
+    await vi.waitFor(() => expect(target.querySelectorAll('.u-toast')).toHaveLength(3), {
+      timeout: 3000,
+    });
+    const panels = [...target.querySelectorAll<HTMLElement>('.u-toast')];
+    const offsets = panels.map((panel) => Number.parseFloat(panel.style.marginTop || '0'));
+    const roots = [...target.querySelectorAll<HTMLElement>('.u-popup')].map((root) =>
+      Number.parseInt(root.style.zIndex || '0', 10),
+    );
+    expect(offsets).toEqual([0, 52, 104]);
+    expect(roots[0]).toBeGreaterThanOrEqual(4000);
+    expect(roots[1]).toBeGreaterThan(roots[0]!);
+    expect(roots[2]).toBeGreaterThan(roots[1]!);
+    expect(roots[2]).toBeLessThan(5000);
+    handles.forEach((handle) => handle.destroy());
+    target.remove();
+  });
+});
+
 describe('inline 预览', () => {
   it('内联渲染在文档流中而非 body', async () => {
     document.body.innerHTML = '';
     const wrapper = mount(UToast, { props: { inline: true, open: false, message: '已保存' } });
     await nextTick();
     expect(wrapper.find('.u-toast.is-inline').exists()).toBe(true);
+    expect(wrapper.find('.u-popup').attributes('style') ?? '').not.toContain('z-index');
     expect(document.body.querySelector('.u-toast')).toBeNull();
     wrapper.unmount();
+  });
+});
+
+describe('UToast subComponents API', () => {
+  it('配置内部 popup 并暴露实例', () => {
+    const wrapper = mount(UToast, {
+      global: { stubs: { teleport: true } },
+      props: {
+        open: true,
+        message: '提示',
+        subComponents: { popup: { props: { panelClass: 'custom-toast-panel' } } },
+      },
+    });
+    const panel = wrapper.find('.u-popup__panel').element as HTMLElement;
+    expect(panel.classList.contains('custom-toast-panel')).toBe(true);
+    const exposed = wrapper.vm as unknown as {
+      subComponents: { popup: { requestClose: () => void } | null };
+    };
+    expect(exposed.subComponents.popup).toBeTruthy();
   });
 });

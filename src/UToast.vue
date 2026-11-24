@@ -2,9 +2,10 @@
 import { useUiloLocale } from '@uilo/kit-config';
 import { useZIndex } from '@uilo/kit-overlay';
 import { UPopup, type PopupExpose, type PopupProps } from '@uilo/kit-popup';
+import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 
-import { mergeSubEvents, mergeSubProps } from './sub-components';
+import { internals } from './internals';
 
 import type { Emits, Props, Slots } from './toast.types';
 
@@ -64,19 +65,7 @@ const popupProps = computed<PopupProps>(() => {
     trapFocus: false,
     inline: props.inline ?? false,
   };
-  const merged = mergeSubProps(rest, own, [
-    'open',
-    'appendTo',
-    'position',
-    'size',
-    'mask',
-    'closeOnBackdrop',
-    'closeOnEscape',
-    'lockScroll',
-    'trapFocus',
-    'inline',
-    'panelStyle',
-  ]);
+  const merged = mergeSubProps(rest, own, internals.popup.protectedProps);
   return {
     ...merged,
     panelClass: [panelClass.value, innerPanelClass].filter(Boolean).join(' '),

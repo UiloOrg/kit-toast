@@ -1,6 +1,6 @@
-import type { EventHandlers } from './sub-components';
 import type { OverlayTarget } from '@uilo/kit-overlay';
 import type { PopupEmits, PopupExpose, PopupProps } from '@uilo/kit-popup';
+import type { EventHandlers } from '@uilo/kit-sub-components';
 
 /** 轻提示类型。 */
 export type ToastType = 'info' | 'success' | 'warning' | 'danger';

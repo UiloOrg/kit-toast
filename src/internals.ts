@@ -15,6 +15,7 @@ export const internals = {
       'lockScroll',
       'trapFocus',
       'inline',
+      'panelStyle',
     ],
     protectedSlots: ['default'],
   },

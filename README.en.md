@@ -1,6 +1,8 @@
 # UToast Toast
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-toast/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Briefly shows the result of an action.
 
@@ -18,8 +20,9 @@ pnpm add @uilo/kit-toast
 
 ```vue
 <script setup lang="ts">
-import { UToast } from '@uilo/kit-toast';
 import { ref } from 'vue';
+
+import { UToast } from '@uilo/kit-toast';
 
 const open = ref(false);
 const closableOpen = ref(false);
@@ -33,6 +36,8 @@ const closableOpen = ref(false);
     <UToast
       v-model:open="closableOpen"
       message="File uploaded"
+      :pause-on-hover="true"
+      :offset="0"
       type="info"
       closable
       close-label="Close"
@@ -60,24 +65,28 @@ const closableOpen = ref(false);
 ## Examples
 
 - `BasicDemo.en-US.vue`: Basic usage
+- `StatesDemo.en-US.vue`: States
+- `StackDemo.en-US.vue`: Stacked toasts
 - `SubComponentsDemo.en-US.vue`: Inner popup config
 
 ## API
 
 ### Props
 
-| Prop             | Type            | Default                   | Description                                                       |
-| ---------------- | --------------- | ------------------------- | ----------------------------------------------------------------- |
-| `appendTo?`      | `OverlayTarget` | `—`                       | Mount target; defaults to the global overlay container.           |
-| `inline?`        | `boolean`       | `false`                   | Render inline in the document flow for docs or embedded previews. |
-| `open?`          | `boolean`       | `false`                   | Whether visible.                                                  |
-| `message?`       | `string`        | `—`                       | Message.                                                          |
-| `position?`      | `ToastPosition` | `'top'`                   | Placement of the toast.                                           |
-| `type?`          | `ToastType`     | `'info'`                  | Semantic type.                                                    |
-| `duration?`      | `number`        | `3000`                    | Auto close delay in ms; 0 disables.                               |
-| `closable?`      | `boolean`       | `false`                   | Whether closable.                                                 |
-| `closeLabel?`    | `string`        | `内置“关闭”（随 locale）` | Accessible close label.                                           |
-| `subComponents?` | `SubComponents` | `—`                       | —                                                                 |
+| Prop             | Type            | Default                   | Description                                                                          |
+| ---------------- | --------------- | ------------------------- | ------------------------------------------------------------------------------------ |
+| `appendTo?`      | `OverlayTarget` | `—`                       | Mount target; defaults to the global overlay container.                              |
+| `inline?`        | `boolean`       | `false`                   | Render inline in the document flow for docs or embedded previews.                    |
+| `open?`          | `boolean`       | `false`                   | Whether visible.                                                                     |
+| `message?`       | `string`        | `—`                       | Message.                                                                             |
+| `position?`      | `ToastPosition` | `'top'`                   | Placement of the toast.                                                              |
+| `type?`          | `ToastType`     | `'info'`                  | Semantic type.                                                                       |
+| `duration?`      | `number`        | `3000`                    | Auto close delay in ms; 0 disables.                                                  |
+| `pauseOnHover?`  | `boolean`       | `true`                    | Pause the auto-close timer on hover and resume with the remaining time.              |
+| `closable?`      | `boolean`       | `false`                   | Whether closable.                                                                    |
+| `closeLabel?`    | `string`        | `内置“关闭”（随 locale）` | Accessible close label.                                                              |
+| `offset?`        | `number`        | `0`                       | Stack offset in pixels; managed by `showToast`, overridable when rendering manually. |
+| `subComponents?` | `SubComponents` | `—`                       | Subcomponent configuration.                                                          |
 
 ### Events
 
@@ -86,6 +95,14 @@ const closableOpen = ref(false);
 | `update:open` | `[open: boolean]` | Emitted when visibility changes.    |
 | `close`       | `[]`              | Emitted on close.                   |
 | `closed`      | `[]`              | Emitted after the leave transition. |
+
+### Exposed API
+
+| Method          | Type                             | Description |
+| --------------- | -------------------------------- | ----------- |
+| `root`          | `HTMLElement \| null`            | —           |
+| `subComponents` | `{ popup: PopupExpose \| null }` | —           |
+| `close`         | `() => void`                     | —           |
 
 ### Slots
 
@@ -127,13 +144,3 @@ const closableOpen = ref(false);
 | --------- | --------------------------- | ------- | ------------ |
 | `props?`  | `Partial<PopupProps>`       | `—`     | 弹层 props。 |
 | `events?` | `EventHandlers<PopupEmits>` | `—`     | 弹层事件。   |
-
-#### `EventHandlers`
-
-内部组件事件处理器映射。
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```

@@ -1,4 +1,6 @@
 {
+  "meta.title": "轻提示",
+  "meta.description": "短暂显示操作结果。",
   "examples.SubComponentsDemo": "提示内部配置",
   "examples.StackDemo": "堆叠提示",
   "examples.StatesDemo": "状态"

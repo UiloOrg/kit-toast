@@ -6,14 +6,14 @@ export type {
   Slots as ToastSlots,
   SubComponents as ToastSubComponents,
   ToastPopupPart,
-} from './toast.types';
-export type { ToastType } from './toast.types';
+} from './UToast.vue';
+export type { ToastType } from './UToast.vue';
 
 import { openImperative, resolveOverlayContainer, type ImperativeHandle } from '@uilo/kit-overlay';
 
 import UToast from './UToast.vue';
 
-import type { Props, ToastPosition } from './toast.types';
+import type { Props, ToastPosition } from './UToast.vue';
 
 const TOAST_GAP = 8;
 const DEFAULT_HEIGHT = 44;

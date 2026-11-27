@@ -9,6 +9,7 @@ Briefly shows the result of an action.
 - Category：Feedback
 - Since：0.1.0
 - Repository：[UiloOrg/kit-toast](https://github.com/UiloOrg/kit-toast)
+- Documentation：[uilo.dev/components/toast](https://uilo.dev/components/toast)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-toast
 ```
 
 ## Usage
+
+```ts
+import { UToast } from '@uilo/kit-toast';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -62,31 +71,119 @@ const closableOpen = ref(false);
 </style>
 ```
 
-## Examples
+### States
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `StatesDemo.en-US.vue`: States
-- `StackDemo.en-US.vue`: Stacked toasts
-- `SubComponentsDemo.en-US.vue`: Inner popup config
+```vue
+<script setup lang="ts">
+import { UToast } from '@uilo/kit-toast';
+
+const items = [
+  { type: 'info', message: 'Syncing settings' },
+  { type: 'success', message: 'Saved on all devices' },
+  { type: 'warning', message: 'Downloads will resume shortly' },
+  { type: 'danger', message: 'Verification failed. Try again.' },
+] as const;
+</script>
+
+<template>
+  <div class="toast-states">
+    <UToast
+      v-for="item in items"
+      :key="item.type"
+      inline
+      :type="item.type"
+      :message="item.message"
+    />
+  </div>
+</template>
+
+<style scoped>
+.toast-states {
+  display: grid;
+  gap: var(--uilo-space-2);
+  width: min(420px, 100%);
+}
+</style>
+```
+
+### Stacked toasts
+
+```vue
+<script setup lang="ts">
+import { showToast } from '@uilo/kit-toast';
+
+const show = (): void => {
+  for (const message of ['Saved', 'Synced', 'Done']) {
+    showToast({ message, type: 'success', position: 'bottom', duration: 2500 });
+  }
+};
+</script>
+
+<template>
+  <button type="button" class="stack-button" @click="show">Show three toasts</button>
+</template>
+
+<style scoped>
+.stack-button {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  cursor: pointer;
+  background: var(--uilo-color-bg-subtle);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+}
+</style>
+```
+
+### Inner popup config
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UToast } from '@uilo/kit-toast';
+
+const open = ref(false);
+</script>
+
+<template>
+  <div class="toast-sub">
+    <UButton @click="open = true">Show toast</UButton>
+    <UToast
+      v-model:open="open"
+      message="Inner popup config"
+      :sub-components="{ popup: { props: { panelClass: 'toast-sub-panel' } } }"
+    />
+  </div>
+</template>
+
+<style scoped>
+.toast-sub {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+}
+</style>
+```
 
 ## API
 
 ### Props
 
-| Prop             | Type            | Default                   | Description                                                                          |
-| ---------------- | --------------- | ------------------------- | ------------------------------------------------------------------------------------ |
-| `appendTo?`      | `OverlayTarget` | `—`                       | Mount target; defaults to the global overlay container.                              |
-| `inline?`        | `boolean`       | `false`                   | Render inline in the document flow for docs or embedded previews.                    |
-| `open?`          | `boolean`       | `false`                   | Whether visible.                                                                     |
-| `message?`       | `string`        | `—`                       | Message.                                                                             |
-| `position?`      | `ToastPosition` | `'top'`                   | Placement of the toast.                                                              |
-| `type?`          | `ToastType`     | `'info'`                  | Semantic type.                                                                       |
-| `duration?`      | `number`        | `3000`                    | Auto close delay in ms; 0 disables.                                                  |
-| `pauseOnHover?`  | `boolean`       | `true`                    | Pause the auto-close timer on hover and resume with the remaining time.              |
-| `closable?`      | `boolean`       | `false`                   | Whether closable.                                                                    |
-| `closeLabel?`    | `string`        | `内置“关闭”（随 locale）` | Accessible close label.                                                              |
-| `offset?`        | `number`        | `0`                       | Stack offset in pixels; managed by `showToast`, overridable when rendering manually. |
-| `subComponents?` | `SubComponents` | `—`                       | Subcomponent configuration.                                                          |
+| Prop             | Type            | Default                           | Description                                                                          |
+| ---------------- | --------------- | --------------------------------- | ------------------------------------------------------------------------------------ |
+| `appendTo?`      | `OverlayTarget` | `—`                               | Mount target; defaults to the global overlay container.                              |
+| `inline?`        | `boolean`       | `false`                           | Render inline in the document flow for docs or embedded previews.                    |
+| `open?`          | `boolean`       | `false`                           | Whether visible.                                                                     |
+| `message?`       | `string`        | `—`                               | Message.                                                                             |
+| `position?`      | `ToastPosition` | `'top'`                           | Placement of the toast.                                                              |
+| `type?`          | `ToastType`     | `'info'`                          | Semantic type.                                                                       |
+| `duration?`      | `number`        | `3000`                            | Auto close delay in ms; 0 disables.                                                  |
+| `pauseOnHover?`  | `boolean`       | `true`                            | Pause the auto-close timer on hover and resume with the remaining time.              |
+| `closable?`      | `boolean`       | `false`                           | Whether closable.                                                                    |
+| `closeLabel?`    | `string`        | `Built-in "Close" (locale-aware)` | Accessible close label.                                                              |
+| `offset?`        | `number`        | `0`                               | Stack offset in pixels; managed by `showToast`, overridable when rendering manually. |
+| `subComponents?` | `SubComponents` | `—`                               | Subcomponent configuration.                                                          |
 
 ### Events
 
@@ -114,7 +211,7 @@ const closableOpen = ref(false);
 
 #### `ToastPosition`
 
-轻提示位置。
+Toast placement.
 
 ```ts
 'top' | 'bottom' | 'center';
@@ -122,7 +219,7 @@ const closableOpen = ref(false);
 
 #### `ToastType`
 
-轻提示类型。
+Toast type.
 
 ```ts
 'info' | 'success' | 'warning' | 'danger';
@@ -130,17 +227,17 @@ const closableOpen = ref(false);
 
 #### `SubComponents`
 
-内部组件配置。
+Internal component configuration.
 
-| Field    | Type             | Default | Description |
-| -------- | ---------------- | ------- | ----------- |
-| `popup?` | `ToastPopupPart` | `—`     | 内部弹层。  |
+| Field    | Type             | Default | Description     |
+| -------- | ---------------- | ------- | --------------- |
+| `popup?` | `ToastPopupPart` | `—`     | Internal popup. |
 
 #### `ToastPopupPart`
 
-内部弹层配置。
+Internal popup configuration.
 
-| Field     | Type                        | Default | Description  |
-| --------- | --------------------------- | ------- | ------------ |
-| `props?`  | `Partial<PopupProps>`       | `—`     | 弹层 props。 |
-| `events?` | `EventHandlers<PopupEmits>` | `—`     | 弹层事件。   |
+| Field     | Type                        | Default | Description   |
+| --------- | --------------------------- | ------- | ------------- |
+| `props?`  | `Partial<PopupProps>`       | `—`     | Popup props.  |
+| `events?` | `EventHandlers<PopupEmits>` | `—`     | Popup events. |

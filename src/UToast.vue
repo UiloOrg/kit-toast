@@ -2,23 +2,44 @@
 import type { OverlayTarget } from '@uilo/kit-overlay';
 import type { PopupEmits, PopupExpose, PopupProps } from '@uilo/kit-popup';
 
-/** 轻提示类型。 */
+/**
+ * 轻提示类型。
+ * @en Toast type.
+ */
 export type ToastType = 'info' | 'success' | 'warning' | 'danger';
 
-/** 轻提示位置。 */
+/**
+ * 轻提示位置。
+ * @en Toast placement.
+ */
 export type ToastPosition = 'top' | 'bottom' | 'center';
 
-/** 内部弹层配置。 */
+/**
+ * 内部弹层配置。
+ * @en Internal popup configuration.
+ */
 export interface ToastPopupPart {
-  /** 弹层 props。 */
+  /**
+   * 弹层 props。
+   * @en Popup props.
+   */
   props?: Partial<PopupProps>;
-  /** 弹层事件。 */
+  /**
+   * 弹层事件。
+   * @en Popup events.
+   */
   events?: EventHandlers<PopupEmits>;
 }
 
-/** 内部组件配置。 */
+/**
+ * 内部组件配置。
+ * @en Internal component configuration.
+ */
 export interface SubComponents {
-  /** 内部弹层。 */
+  /**
+   * 内部弹层。
+   * @en Internal popup.
+   */
   popup?: ToastPopupPart;
 }
 
@@ -65,13 +86,17 @@ export interface Props {
   closable?: boolean;
   /** 关闭按钮的可访问名称。
    * @default 内置“关闭”（随 locale）
+   * @defaultEn Built-in "Close" (locale-aware)
    * @en Accessible name for the close button; defaults to the current locale label. */
   closeLabel?: string;
   /** 堆叠偏移（px）；`showToast` 自动维护，手动渲染时可覆盖。
    * @default 0
    * @en Stack offset in pixels; managed by `showToast`, overridable when rendering manually. */
   offset?: number;
-  /** 内部组件配置。 */
+  /**
+   * 内部组件配置。
+   * @en Internal component configuration.
+   */
   subComponents?: SubComponents;
 }
 

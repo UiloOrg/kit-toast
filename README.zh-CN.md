@@ -9,6 +9,7 @@
 - 分类：反馈
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-toast](https://github.com/UiloOrg/kit-toast)
+- 文档：[uilo.dev/zh-CN/components/toast](https://uilo.dev/zh-CN/components/toast)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-toast
 ```
 
 ## 使用
+
+```ts
+import { UToast } from '@uilo/kit-toast';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -62,12 +71,100 @@ const closableOpen = ref(false);
 </style>
 ```
 
-## 示例
+### 状态
 
-- `BasicDemo.vue`：基础用法
-- `StatesDemo.vue`：状态
-- `StackDemo.vue`：堆叠提示
-- `SubComponentsDemo.vue`：提示内部配置
+```vue
+<script setup lang="ts">
+import { UToast } from '@uilo/kit-toast';
+
+const items = [
+  { type: 'info', message: '正在同步配置' },
+  { type: 'success', message: '已保存到全部设备' },
+  { type: 'warning', message: '下载将在稍后继续' },
+  { type: 'danger', message: '校验未通过，请重试' },
+] as const;
+</script>
+
+<template>
+  <div class="toast-states">
+    <UToast
+      v-for="item in items"
+      :key="item.type"
+      inline
+      :type="item.type"
+      :message="item.message"
+    />
+  </div>
+</template>
+
+<style scoped>
+.toast-states {
+  display: grid;
+  gap: var(--uilo-space-2);
+  width: min(420px, 100%);
+}
+</style>
+```
+
+### 堆叠提示
+
+```vue
+<script setup lang="ts">
+import { showToast } from '@uilo/kit-toast';
+
+const show = (): void => {
+  for (const message of ['已保存', '已同步', '已完成']) {
+    showToast({ message, type: 'success', position: 'bottom', duration: 2500 });
+  }
+};
+</script>
+
+<template>
+  <button type="button" class="stack-button" @click="show">显示三个提示</button>
+</template>
+
+<style scoped>
+.stack-button {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  cursor: pointer;
+  background: var(--uilo-color-bg-subtle);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+}
+</style>
+```
+
+### 提示内部配置
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UToast } from '@uilo/kit-toast';
+
+const open = ref(false);
+</script>
+
+<template>
+  <div class="toast-sub">
+    <UButton @click="open = true">显示提示</UButton>
+    <UToast
+      v-model:open="open"
+      message="内部弹层配置"
+      :sub-components="{ popup: { props: { panelClass: 'toast-sub-panel' } } }"
+    />
+  </div>
+</template>
+
+<style scoped>
+.toast-sub {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+}
+</style>
+```
 
 ## API
 

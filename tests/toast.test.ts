@@ -55,6 +55,25 @@ describe('UToast', () => {
     vi.useRealTimers();
   });
 
+  it('支持类型图标、plain 与自定义图标插槽', async () => {
+    const wrapper = mount(UToast, {
+      props: { open: true, message: '已保存', showIcon: true, plain: true, type: 'success' },
+    });
+    await nextTick();
+    const panel = document.body.querySelector('.u-toast');
+    expect(panel?.classList.contains('is-plain')).toBe(true);
+    expect(document.body.querySelector('.u-toast__icon')?.textContent).toBe('✓');
+    wrapper.unmount();
+
+    const custom = mount(UToast, {
+      props: { open: true, message: '提示', showIcon: true },
+      slots: { icon: () => h('span', { class: 'custom-toast-icon' }, '!') },
+    });
+    await nextTick();
+    expect(document.body.querySelector('.custom-toast-icon')).not.toBeNull();
+    custom.unmount();
+  });
+
   it('pauseOnHover=false 时悬停不暂停', async () => {
     vi.useFakeTimers();
     const wrapper = mount(UToast, {

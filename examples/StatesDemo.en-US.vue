@@ -15,6 +15,8 @@ const items = [
       v-for="item in items"
       :key="item.type"
       inline
+      show-icon
+      plain
       :type="item.type"
       :message="item.message"
     />

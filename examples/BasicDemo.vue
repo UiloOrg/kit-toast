@@ -11,13 +11,14 @@ const closableOpen = ref(false);
   <div class="toast-demo">
     <button type="button" @click="open = true">显示提示</button>
     <button type="button" @click="closableOpen = true">可关闭提示</button>
-    <UToast v-model:open="open" message="已保存" type="success" />
+    <UToast v-model:open="open" message="已保存" type="success" show-icon />
     <UToast
       v-model:open="closableOpen"
       message="文件已上传"
       :pause-on-hover="true"
       :offset="0"
       type="info"
+      show-icon
       closable
       close-label="关闭"
     />

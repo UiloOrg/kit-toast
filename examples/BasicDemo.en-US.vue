@@ -11,13 +11,14 @@ const closableOpen = ref(false);
   <div class="toast-demo">
     <button type="button" @click="open = true">Show toast</button>
     <button type="button" @click="closableOpen = true">Closable toast</button>
-    <UToast v-model:open="open" message="Saved" type="success" />
+    <UToast v-model:open="open" message="Saved" type="success" show-icon />
     <UToast
       v-model:open="closableOpen"
       message="File uploaded"
       :pause-on-hover="true"
       :offset="0"
       type="info"
+      show-icon
       closable
       close-label="Close"
     />

@@ -84,6 +84,18 @@ export interface Props {
    * @default false
    */
   closable?: boolean;
+  /**
+   * 是否显示类型图标。
+   * @default false
+   * @en Whether to show the type icon.
+   */
+  showIcon?: boolean;
+  /**
+   * 是否使用浅色语义背景。
+   * @default false
+   * @en Whether to use a tinted semantic background.
+   */
+  plain?: boolean;
   /** 关闭按钮的可访问名称。
    * @default 内置“关闭”（随 locale）
    * @defaultEn Built-in "Close" (locale-aware)
@@ -114,6 +126,9 @@ export interface Emits {
 export interface Slots {
   /** 自定义内容。 */
   default: () => unknown;
+  /** 自定义类型图标。
+   * @en Custom type icon. */
+  icon: () => unknown;
 }
 
 /** 轻提示暴露。 */
@@ -145,6 +160,8 @@ const props = withDefaults(defineProps<Props>(), {
   pauseOnHover: true,
   offset: 0,
   closable: false,
+  showIcon: false,
+  plain: false,
   closeLabel: '',
   inline: false,
   subComponents: () => ({}),
@@ -160,7 +177,17 @@ let paused = false;
 let hovered = false;
 
 const panelClass = computed(
-  () => `u-toast u-toast--${props.type}${props.inline ? ' is-inline' : ''}`,
+  () =>
+    `u-toast u-toast--${props.type}${props.inline ? ' is-inline' : ''}${props.plain ? ' is-plain' : ''}`,
+);
+const glyph = computed(
+  () =>
+    ({
+      info: 'i',
+      success: '✓',
+      warning: '!',
+      danger: '×',
+    })[props.type],
 );
 const managedZIndex = useZIndex(
   'feedback',
@@ -290,6 +317,9 @@ defineExpose({
 <template>
   <UPopup ref="popupRef" v-bind="popupProps" role="status" aria-live="polite" v-on="popupEvents">
     <div class="u-toast__content" @mouseenter="onEnter" @mouseleave="onLeave">
+      <span v-if="showIcon || $slots.icon" class="u-toast__icon" aria-hidden="true">
+        <slot name="icon">{{ glyph }}</slot>
+      </span>
       <span class="u-toast__message"
         ><slot>{{ message }}</slot></span
       >
@@ -308,6 +338,8 @@ defineExpose({
 
 <style scoped>
 :global(.u-popup__panel.u-toast) {
+  --u-toast-plain-bg: var(--uilo-color-state-info-bg);
+
   display: block;
   width: auto;
   min-height: var(--uilo-control-height-sm);
@@ -338,15 +370,50 @@ defineExpose({
 }
 
 :global(.u-popup__panel.u-toast--success) {
+  --u-toast-plain-bg: var(--uilo-color-state-success-bg);
+
   border-left-color: var(--uilo-color-state-success);
 }
 
 :global(.u-popup__panel.u-toast--warning) {
+  --u-toast-plain-bg: var(--uilo-color-state-warning-bg);
+
   border-left-color: var(--uilo-color-state-warning);
 }
 
 :global(.u-popup__panel.u-toast--danger) {
+  --u-toast-plain-bg: var(--uilo-color-state-danger-bg);
+
   border-left-color: var(--uilo-color-state-danger);
+}
+
+:global(.u-popup__panel.u-toast.is-plain) {
+  background: var(--u-toast-plain-bg);
+}
+
+:global(.u-toast__icon) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--uilo-color-state-info);
+  font-size: var(--uilo-font-size-12);
+  font-weight: var(--uilo-font-weight-semibold);
+  line-height: var(--uilo-line-height-none);
+}
+
+:global(.u-toast--success .u-toast__icon) {
+  color: var(--uilo-color-state-success);
+}
+
+:global(.u-toast--warning .u-toast__icon) {
+  color: var(--uilo-color-state-warning);
+}
+
+:global(.u-toast--danger .u-toast__icon) {
+  color: var(--uilo-color-state-danger);
 }
 
 :global(.u-toast__message) {

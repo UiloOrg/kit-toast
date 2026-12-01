@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-短暂显示操作结果。
+短暂显示操作结果，支持类型、关闭、悬停暂停、堆叠与内联预览。
 
 - 分类：反馈
 - 起始版本：0.1.0
@@ -41,13 +41,14 @@ const closableOpen = ref(false);
   <div class="toast-demo">
     <button type="button" @click="open = true">显示提示</button>
     <button type="button" @click="closableOpen = true">可关闭提示</button>
-    <UToast v-model:open="open" message="已保存" type="success" />
+    <UToast v-model:open="open" message="已保存" type="success" show-icon />
     <UToast
       v-model:open="closableOpen"
       message="文件已上传"
       :pause-on-hover="true"
       :offset="0"
       type="info"
+      show-icon
       closable
       close-label="关闭"
     />
@@ -91,6 +92,8 @@ const items = [
       v-for="item in items"
       :key="item.type"
       inline
+      show-icon
+      plain
       :type="item.type"
       :message="item.message"
     />
@@ -181,6 +184,8 @@ const open = ref(false);
 | `duration?`      | `number`        | `3000`                    | 自动关闭毫秒数，0 表示不自动关闭。                       |
 | `pauseOnHover?`  | `boolean`       | `true`                    | 悬停时暂停自动关闭计时，移出后按剩余时间继续。           |
 | `closable?`      | `boolean`       | `false`                   | 是否显示关闭按钮。                                       |
+| `showIcon?`      | `boolean`       | `false`                   | 是否显示类型图标。                                       |
+| `plain?`         | `boolean`       | `false`                   | 是否使用浅色语义背景。                                   |
 | `closeLabel?`    | `string`        | `内置“关闭”（随 locale）` | 关闭按钮的可访问名称。                                   |
 | `offset?`        | `number`        | `0`                       | 堆叠偏移（px）；`showToast` 自动维护，手动渲染时可覆盖。 |
 | `subComponents?` | `SubComponents` | `—`                       | 内部组件配置。                                           |
@@ -203,9 +208,10 @@ const open = ref(false);
 
 ### 插槽
 
-| 插槽      | 参数 | 说明         |
-| --------- | ---- | ------------ |
-| `default` | —    | 自定义内容。 |
+| 插槽      | 参数 | 说明             |
+| --------- | ---- | ---------------- |
+| `default` | —    | 自定义内容。     |
+| `icon`    | —    | 自定义类型图标。 |
 
 ### 类型定义
 

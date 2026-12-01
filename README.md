@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-toast/blob/main/README.z
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Briefly shows the result of an action.
+Briefly shows the result of an action with types, dismiss, hover pause, stacking and inline preview.
 
 - Category：Feedback
 - Since：0.1.0
@@ -41,13 +41,14 @@ const closableOpen = ref(false);
   <div class="toast-demo">
     <button type="button" @click="open = true">Show toast</button>
     <button type="button" @click="closableOpen = true">Closable toast</button>
-    <UToast v-model:open="open" message="Saved" type="success" />
+    <UToast v-model:open="open" message="Saved" type="success" show-icon />
     <UToast
       v-model:open="closableOpen"
       message="File uploaded"
       :pause-on-hover="true"
       :offset="0"
       type="info"
+      show-icon
       closable
       close-label="Close"
     />
@@ -91,6 +92,8 @@ const items = [
       v-for="item in items"
       :key="item.type"
       inline
+      show-icon
+      plain
       :type="item.type"
       :message="item.message"
     />
@@ -170,20 +173,22 @@ const open = ref(false);
 
 ### Props
 
-| Prop             | Type            | Default                           | Description                                                                          |
-| ---------------- | --------------- | --------------------------------- | ------------------------------------------------------------------------------------ |
-| `appendTo?`      | `OverlayTarget` | `—`                               | Mount target; defaults to the global overlay container.                              |
-| `inline?`        | `boolean`       | `false`                           | Render inline in the document flow for docs or embedded previews.                    |
-| `open?`          | `boolean`       | `false`                           | Whether visible.                                                                     |
-| `message?`       | `string`        | `—`                               | Message.                                                                             |
-| `position?`      | `ToastPosition` | `'top'`                           | Placement of the toast.                                                              |
-| `type?`          | `ToastType`     | `'info'`                          | Semantic type.                                                                       |
-| `duration?`      | `number`        | `3000`                            | Auto close delay in ms; 0 disables.                                                  |
-| `pauseOnHover?`  | `boolean`       | `true`                            | Pause the auto-close timer on hover and resume with the remaining time.              |
-| `closable?`      | `boolean`       | `false`                           | Whether closable.                                                                    |
-| `closeLabel?`    | `string`        | `Built-in "Close" (locale-aware)` | Accessible close label.                                                              |
-| `offset?`        | `number`        | `0`                               | Stack offset in pixels; managed by `showToast`, overridable when rendering manually. |
-| `subComponents?` | `SubComponents` | `—`                               | Subcomponent configuration.                                                          |
+| Prop             | Type            | Default                           | Description                                                             |
+| ---------------- | --------------- | --------------------------------- | ----------------------------------------------------------------------- |
+| `appendTo?`      | `OverlayTarget` | `—`                               | Mount target; defaults to the global overlay container.                 |
+| `inline?`        | `boolean`       | `false`                           | Render inline in the document flow for docs or embedded previews.       |
+| `open?`          | `boolean`       | `false`                           | Whether visible.                                                        |
+| `message?`       | `string`        | `—`                               | Message.                                                                |
+| `position?`      | `ToastPosition` | `'top'`                           | Placement of the toast.                                                 |
+| `type?`          | `ToastType`     | `'info'`                          | Semantic type.                                                          |
+| `duration?`      | `number`        | `3000`                            | Auto close delay in ms; 0 disables.                                     |
+| `pauseOnHover?`  | `boolean`       | `true`                            | Pause the auto-close timer on hover and resume with the remaining time. |
+| `closable?`      | `boolean`       | `false`                           | Whether closable.                                                       |
+| `showIcon?`      | `boolean`       | `false`                           | Whether to show the type icon.                                          |
+| `plain?`         | `boolean`       | `false`                           | Whether to use a tinted semantic background.                            |
+| `closeLabel?`    | `string`        | `Built-in "Close" (locale-aware)` | Accessible close label.                                                 |
+| `offset?`        | `number`        | `0`                               | Stack offset in pixels.                                                 |
+| `subComponents?` | `SubComponents` | `—`                               | Subcomponent configuration.                                             |
 
 ### Events
 
@@ -203,9 +208,10 @@ const open = ref(false);
 
 ### Slots
 
-| Slot      | Payload | Description     |
-| --------- | ------- | --------------- |
-| `default` | —       | Custom content. |
+| Slot      | Payload | Description       |
+| --------- | ------- | ----------------- |
+| `default` | —       | Custom content.   |
+| `icon`    | —       | Custom type icon. |
 
 ### Type definitions
 

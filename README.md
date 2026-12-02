@@ -247,3 +247,17 @@ Internal popup configuration.
 | --------- | --------------------------- | ------- | ------------- |
 | `props?`  | `Partial<PopupProps>`       | `—`     | Popup props.  |
 | `events?` | `EventHandlers<PopupEmits>` | `—`     | Popup events. |
+
+### Functions
+
+#### `showToast`
+
+```ts
+showToast(props?: Props)
+```
+
+| Parameter | Type    | Default | Description |
+| --------- | ------- | ------- | ----------- |
+| `props?`  | `Props` | `{}`    | —           |
+
+**Returns**：`void`

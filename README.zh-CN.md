@@ -247,3 +247,19 @@ const open = ref(false);
 | --------- | --------------------------- | ------ | ------------ |
 | `props?`  | `Partial<PopupProps>`       | `—`    | 弹层 props。 |
 | `events?` | `EventHandlers<PopupEmits>` | `—`    | 弹层事件。   |
+
+### 函数
+
+#### `showToast`
+
+```ts
+showToast(props?: Props)
+```
+
+函数式显示轻提示，自动关闭或手动关闭后卸载。
+
+| 参数     | 类型    | 默认值 | 说明 |
+| -------- | ------- | ------ | ---- |
+| `props?` | `Props` | `{}`   | —    |
+
+**返回值**：`void`

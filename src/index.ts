@@ -15,6 +15,7 @@ import UToast from './UToast.vue';
 
 import type { Props, ToastPosition } from './UToast.vue';
 
+import './components-default';
 const TOAST_GAP = 8;
 const DEFAULT_HEIGHT = 44;
 

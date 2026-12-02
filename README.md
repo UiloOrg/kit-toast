@@ -173,22 +173,22 @@ const open = ref(false);
 
 ### Props
 
-| Prop             | Type            | Default                           | Description                                                             |
-| ---------------- | --------------- | --------------------------------- | ----------------------------------------------------------------------- |
-| `appendTo?`      | `OverlayTarget` | `—`                               | Mount target; defaults to the global overlay container.                 |
-| `inline?`        | `boolean`       | `false`                           | Render inline in the document flow for docs or embedded previews.       |
-| `open?`          | `boolean`       | `false`                           | Whether visible.                                                        |
-| `message?`       | `string`        | `—`                               | Message.                                                                |
-| `position?`      | `ToastPosition` | `'top'`                           | Placement of the toast.                                                 |
-| `type?`          | `ToastType`     | `'info'`                          | Semantic type.                                                          |
-| `duration?`      | `number`        | `3000`                            | Auto close delay in ms; 0 disables.                                     |
-| `pauseOnHover?`  | `boolean`       | `true`                            | Pause the auto-close timer on hover and resume with the remaining time. |
-| `closable?`      | `boolean`       | `false`                           | Whether closable.                                                       |
-| `showIcon?`      | `boolean`       | `false`                           | Whether to show the type icon.                                          |
-| `plain?`         | `boolean`       | `false`                           | Whether to use a tinted semantic background.                            |
-| `closeLabel?`    | `string`        | `Built-in "Close" (locale-aware)` | Accessible close label.                                                 |
-| `offset?`        | `number`        | `0`                               | Stack offset in pixels.                                                 |
-| `subComponents?` | `SubComponents` | `—`                               | Subcomponent configuration.                                             |
+| Prop             | Type            | Default  | Description                                                             |
+| ---------------- | --------------- | -------- | ----------------------------------------------------------------------- |
+| `appendTo?`      | `OverlayTarget` | `—`      | Mount target; defaults to the global overlay container.                 |
+| `inline?`        | `boolean`       | `false`  | Render inline in the document flow for docs or embedded previews.       |
+| `open?`          | `boolean`       | `false`  | Whether visible.                                                        |
+| `message?`       | `string`        | `''`     | Message.                                                                |
+| `position?`      | `ToastPosition` | `'top'`  | Placement of the toast.                                                 |
+| `type?`          | `ToastType`     | `'info'` | Semantic type.                                                          |
+| `duration?`      | `number`        | `3000`   | Auto close delay in ms; 0 disables.                                     |
+| `pauseOnHover?`  | `boolean`       | `true`   | Pause the auto-close timer on hover and resume with the remaining time. |
+| `closable?`      | `boolean`       | `false`  | Whether closable.                                                       |
+| `showIcon?`      | `boolean`       | `false`  | Whether to show the type icon.                                          |
+| `plain?`         | `boolean`       | `false`  | Whether to use a tinted semantic background.                            |
+| `closeLabel?`    | `string`        | `''`     | Accessible close label.                                                 |
+| `offset?`        | `number`        | `0`      | Stack offset in pixels.                                                 |
+| `subComponents?` | `SubComponents` | `{}`     | Subcomponent configuration.                                             |
 
 ### Events
 

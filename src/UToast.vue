@@ -143,7 +143,7 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useUiloLocale } from '@uilo/kit-config';
+import { useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { useZIndex } from '@uilo/kit-overlay';
 import { UPopup } from '@uilo/kit-popup';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
@@ -151,7 +151,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   open: false,
   message: '',
   type: 'info',
@@ -167,6 +167,7 @@ const props = withDefaults(defineProps<Props>(), {
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UToast', rawProps);
 const { locale } = useUiloLocale();
 defineSlots<Slots>();
 

@@ -173,22 +173,22 @@ const open = ref(false);
 
 ### 属性
 
-| 属性             | 类型            | 默认值                    | 说明                                                     |
-| ---------------- | --------------- | ------------------------- | -------------------------------------------------------- |
-| `appendTo?`      | `OverlayTarget` | `—`                       | 挂载位置；默认使用全局 overlay 容器。                    |
-| `inline?`        | `boolean`       | `false`                   | 内联渲染在文档流中，用于文档或嵌入式预览。               |
-| `open?`          | `boolean`       | `false`                   | 是否显示。                                               |
-| `message?`       | `string`        | `—`                       | 提示内容。                                               |
-| `position?`      | `ToastPosition` | `'top'`                   | 出现位置。                                               |
-| `type?`          | `ToastType`     | `'info'`                  | 语义类型。                                               |
-| `duration?`      | `number`        | `3000`                    | 自动关闭毫秒数，0 表示不自动关闭。                       |
-| `pauseOnHover?`  | `boolean`       | `true`                    | 悬停时暂停自动关闭计时，移出后按剩余时间继续。           |
-| `closable?`      | `boolean`       | `false`                   | 是否显示关闭按钮。                                       |
-| `showIcon?`      | `boolean`       | `false`                   | 是否显示类型图标。                                       |
-| `plain?`         | `boolean`       | `false`                   | 是否使用浅色语义背景。                                   |
-| `closeLabel?`    | `string`        | `内置“关闭”（随 locale）` | 关闭按钮的可访问名称。                                   |
-| `offset?`        | `number`        | `0`                       | 堆叠偏移（px）；`showToast` 自动维护，手动渲染时可覆盖。 |
-| `subComponents?` | `SubComponents` | `—`                       | 内部组件配置。                                           |
+| 属性             | 类型            | 默认值   | 说明                                                     |
+| ---------------- | --------------- | -------- | -------------------------------------------------------- |
+| `appendTo?`      | `OverlayTarget` | `—`      | 挂载位置；默认使用全局 overlay 容器。                    |
+| `inline?`        | `boolean`       | `false`  | 内联渲染在文档流中，用于文档或嵌入式预览。               |
+| `open?`          | `boolean`       | `false`  | 是否显示。                                               |
+| `message?`       | `string`        | `''`     | 提示内容。                                               |
+| `position?`      | `ToastPosition` | `'top'`  | 出现位置。                                               |
+| `type?`          | `ToastType`     | `'info'` | 语义类型。                                               |
+| `duration?`      | `number`        | `3000`   | 自动关闭毫秒数，0 表示不自动关闭。                       |
+| `pauseOnHover?`  | `boolean`       | `true`   | 悬停时暂停自动关闭计时，移出后按剩余时间继续。           |
+| `closable?`      | `boolean`       | `false`  | 是否显示关闭按钮。                                       |
+| `showIcon?`      | `boolean`       | `false`  | 是否显示类型图标。                                       |
+| `plain?`         | `boolean`       | `false`  | 是否使用浅色语义背景。                                   |
+| `closeLabel?`    | `string`        | `''`     | 关闭按钮的可访问名称。                                   |
+| `offset?`        | `number`        | `0`      | 堆叠偏移（px）；`showToast` 自动维护，手动渲染时可覆盖。 |
+| `subComponents?` | `SubComponents` | `{}`     | 内部组件配置。                                           |
 
 ### 事件
 

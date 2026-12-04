@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import { UToast } from '@uilo/kit-toast';
@@ -9,8 +10,8 @@ const closableOpen = ref(false);
 
 <template>
   <div class="toast-demo">
-    <button type="button" @click="open = true">Show toast</button>
-    <button type="button" @click="closableOpen = true">Closable toast</button>
+    <UButton variant="secondary" @click="open = true">Show toast</UButton>
+    <UButton variant="secondary" @click="closableOpen = true">Closable toast</UButton>
     <UToast v-model:open="open" message="Saved" type="success" show-icon />
     <UToast
       v-model:open="closableOpen"
@@ -26,14 +27,6 @@ const closableOpen = ref(false);
 </template>
 
 <style scoped>
-.toast-demo button {
-  padding: var(--uilo-space-2) var(--uilo-space-3);
-  cursor: pointer;
-  background: var(--uilo-color-bg-subtle);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
-}
-
 .toast-demo {
   display: flex;
   flex-wrap: wrap;

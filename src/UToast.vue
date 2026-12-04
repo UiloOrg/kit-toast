@@ -210,7 +210,7 @@ const popupProps = computed<PopupProps>(() => {
     open: props.open || props.inline === true,
     appendTo: props.appendTo,
     position: props.position ?? 'top',
-    zIndex: props.inline ? undefined : (managedZIndex.value ?? 'var(--uilo-z-feedback, 4000)'),
+    zIndex: props.inline ? undefined : (managedZIndex.value ?? 'var(--uilo-z-feedback)'),
     panelStyle: offsetStyle.value,
     size: 'auto',
     mask: false,

@@ -27,6 +27,6 @@ const items = [
 .toast-states {
   display: grid;
   gap: var(--uilo-space-2);
-  width: min(420px, 100%);
+  width: min(var(--uilo-size-420), 100%);
 }
 </style>

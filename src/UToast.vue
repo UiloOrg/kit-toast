@@ -345,9 +345,9 @@ defineExpose({
   width: auto;
   min-height: var(--uilo-control-height-sm);
   min-width: calc(var(--uilo-space-10) * 4);
-  max-width: min(420px, 100%);
-  border: 1px solid var(--uilo-color-border-subtle);
-  border-left: 2px solid var(--uilo-color-state-info);
+  max-width: min(var(--uilo-size-420), 100%);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-subtle);
+  border-left: var(--uilo-border-width-strong) solid var(--uilo-color-state-info);
   border-radius: var(--uilo-radius-lg);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-lg);
@@ -397,8 +397,8 @@ defineExpose({
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: var(--uilo-size-16);
+  height: var(--uilo-size-16);
   color: var(--uilo-color-state-info);
   font-size: var(--uilo-font-size-12);
   font-weight: var(--uilo-font-weight-semibold);

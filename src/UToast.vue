@@ -143,10 +143,11 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useUiloLocale, useComponentProps } from '@uilo/kit-config';
+import { useComponentProps, useInputMode, useUiloLocale } from '@uilo/kit-config';
 import { useZIndex } from '@uilo/kit-overlay';
 import { UPopup } from '@uilo/kit-popup';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
+import { px } from '@uilo/kit-unit';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 
 import type { EventHandlers } from '@uilo/kit-sub-components';
@@ -159,6 +160,7 @@ const rawProps = withDefaults(defineProps<Props>(), {
   duration: 3000,
   pauseOnHover: true,
   offset: 0,
+  appendTo: undefined,
   closable: false,
   showIcon: false,
   plain: false,
@@ -169,6 +171,8 @@ const rawProps = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>();
 const props = useComponentProps('UToast', rawProps);
 const { locale } = useUiloLocale();
+const inputMode = useInputMode();
+const showClose = computed(() => props.closable || inputMode.value.coarsePointer);
 defineSlots<Slots>();
 
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -194,11 +198,14 @@ const managedZIndex = useZIndex(
   'feedback',
   computed(() => !props.inline && props.open),
 );
-const offsetStyle = computed<Record<string, string | number> | undefined>(() => {
-  if (!props.offset) return undefined;
-  const style: Record<string, string | number> = {};
-  if (props.position === 'bottom') style.marginBottom = `${props.offset}px`;
-  else style.marginTop = `${props.offset}px`;
+const offsetStyle = computed<Record<string, string>>(() => {
+  const offset = px(props.offset);
+  const style: Record<string, string> = {};
+  if (props.position === 'bottom') {
+    style.marginBottom = `calc(${offset} + var(--uilo-safe-area-bottom))`;
+  } else {
+    style.marginTop = `calc(${offset} + var(--uilo-safe-area-top))`;
+  }
   return style;
 });
 const popupRef = ref<PopupExpose | null>(null);
@@ -284,6 +291,16 @@ const onEnter = (): void => {
   pause();
 };
 
+const onPointerDown = (): void => {
+  if (!inputMode.value.coarsePointer) return;
+  pause();
+};
+
+const onPointerUp = (): void => {
+  if (!inputMode.value.coarsePointer) return;
+  resume();
+};
+
 const onLeave = (): void => {
   if (!props.pauseOnHover) return;
   hovered = false;
@@ -317,7 +334,15 @@ defineExpose({
 
 <template>
   <UPopup ref="popupRef" v-bind="popupProps" role="status" aria-live="polite" v-on="popupEvents">
-    <div class="u-toast__content" @mouseenter="onEnter" @mouseleave="onLeave">
+    <div
+      class="u-toast__content"
+      @mouseenter="onEnter"
+      @mouseleave="onLeave"
+      @pointerdown="onPointerDown"
+      @pointerup="onPointerUp"
+      @pointercancel="onPointerUp"
+      @pointerleave="onPointerUp"
+    >
       <span v-if="showIcon || $slots.icon" class="u-toast__icon" aria-hidden="true">
         <slot name="icon">{{ glyph }}</slot>
       </span>
@@ -325,7 +350,7 @@ defineExpose({
         ><slot>{{ message }}</slot></span
       >
       <button
-        v-if="closable"
+        v-if="showClose"
         type="button"
         class="u-toast__close"
         :aria-label="closeLabel || locale.common.close"
@@ -442,10 +467,5 @@ defineExpose({
 :global(.u-toast__close:hover) {
   background: var(--uilo-color-bg-subtle);
   color: var(--uilo-color-text-primary);
-}
-
-:global(.u-toast__close:focus-visible) {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 </style>

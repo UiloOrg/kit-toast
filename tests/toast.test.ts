@@ -126,7 +126,11 @@ describe('toast 堆叠', () => {
       timeout: 3000,
     });
     const panels = [...target.querySelectorAll<HTMLElement>('.u-toast')];
-    const offsets = panels.map((panel) => Number.parseFloat(panel.style.marginTop || '0'));
+    const readOffset = (panel: HTMLElement): number => {
+      const match = panel.style.marginTop.match(/calc\((-?\d+(?:\.\d+)?) \* var\(--uilo-unit\)\)/);
+      return match ? Number(match[1]) : 0;
+    };
+    const offsets = panels.map(readOffset);
     const roots = [...target.querySelectorAll<HTMLElement>('.u-popup')].map((root) =>
       Number.parseInt(root.style.zIndex || '0', 10),
     );

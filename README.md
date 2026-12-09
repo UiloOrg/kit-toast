@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UToast Toast
 
 English | [简体中文](https://github.com/UiloOrg/kit-toast/blob/main/README.zh-CN.md)
@@ -97,7 +104,7 @@ const items = [
 .toast-states {
   display: grid;
   gap: var(--uilo-space-2);
-  width: min(420px, 100%);
+  width: min(var(--uilo-size-420), 100%);
 }
 </style>
 ```

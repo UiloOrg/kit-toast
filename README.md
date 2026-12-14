@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-toast/blob/main/README.z
 
 Briefly shows the result of an action with types, dismiss, hover pause, stacking and inline preview.
 
-- Category：Feedback
-- Since：0.1.0
-- Repository：[UiloOrg/kit-toast](https://github.com/UiloOrg/kit-toast)
-- Documentation：[uilo.dev/components/toast](https://uilo.dev/components/toast)
+- Category: Feedback
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-toast](https://github.com/UiloOrg/kit-toast)
+- Documentation: [uiloorg.github.io/kit/components/toast](https://uiloorg.github.io/kit/components/toast)
 
 ## Install
 

@@ -1,5 +1,9 @@
 import { createApp } from 'vue';
 
-import Demo from '../../examples/BasicDemo.vue';
+import BasicDemo from '../../examples/BasicDemo.vue';
 
-createApp(Demo).mount('#app');
+import ToastCoverageDemo from './ToastCoverageDemo.vue';
+
+createApp(
+  new URLSearchParams(window.location.search).has('coverage') ? ToastCoverageDemo : BasicDemo,
+).mount('#app');

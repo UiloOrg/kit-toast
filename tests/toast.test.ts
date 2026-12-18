@@ -7,6 +7,7 @@ import { UToast, showToast } from '../src';
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllGlobals();
   document.body.innerHTML = '';
 });
 
@@ -97,6 +98,58 @@ describe('UToast', () => {
     expect(wrapper.emitted('update:open')?.[0]).toEqual([false]);
     wrapper.unmount();
   });
+
+  it('底部位置使用底部安全区偏移并暴露根节点', async () => {
+    const wrapper = mount(UToast, {
+      props: {
+        open: true,
+        inline: true,
+        position: 'bottom',
+        offset: 4,
+        duration: 0,
+        message: '底部',
+      },
+    });
+    await nextTick();
+    const panel = wrapper.find('.u-popup__panel').element as HTMLElement;
+    expect(panel.style.marginBottom).toContain('var(--uilo-safe-area-bottom)');
+    const exposed = wrapper.vm as unknown as { root: HTMLElement | null };
+    expect(exposed.root).toBeTruthy();
+    wrapper.unmount();
+  });
+
+  it('粗指针下按压暂停、抬起恢复并显示关闭按钮', async () => {
+    document.documentElement.setAttribute('data-uilo-touch', '');
+    try {
+      const wrapper = mount(UToast, {
+        props: { open: true, message: '提示', duration: 0, inline: true },
+      });
+      await nextTick();
+      const content = wrapper.find('.u-toast__content');
+      await content.trigger('pointerdown');
+      await content.trigger('pointerup');
+      expect(wrapper.find('.u-toast__close').exists()).toBe(true);
+      wrapper.unmount();
+    } finally {
+      document.documentElement.removeAttribute('data-uilo-touch');
+    }
+  });
+
+  it('pauseOnHover 关闭时取消悬停暂停并恢复计时', async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(UToast, {
+      global: { stubs: { teleport: true } },
+      props: { open: true, message: '提示', duration: 1000 },
+    });
+    await nextTick();
+    await wrapper.find('.u-toast__content').trigger('mouseenter');
+    expect(wrapper.emitted('update:open')).toBeUndefined();
+    await wrapper.setProps({ pauseOnHover: false });
+    vi.advanceTimersByTime(1000);
+    expect(wrapper.emitted('update:open')?.[0]).toEqual([false]);
+    wrapper.unmount();
+    vi.useRealTimers();
+  });
 });
 
 describe('showToast', () => {
@@ -110,6 +163,40 @@ describe('showToast', () => {
     await vi.waitFor(() => expect(target.querySelector('.u-toast')).toBeNull(), {
       timeout: 3000,
     });
+  });
+
+  it('无 requestAnimationFrame 时用定时器测量并暴露根节点', async () => {
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    vi.stubGlobal('requestAnimationFrame', undefined);
+    let measured = false;
+    const originalRect = HTMLElement.prototype.getBoundingClientRect;
+    const rectSpy = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        if (this.classList.contains('u-toast')) measured = true;
+        return originalRect.call(this);
+      });
+    try {
+      const handle = showToast({ message: '测量', duration: 0, appendTo: target, inline: true });
+      vi.unstubAllGlobals();
+      expect(handle.root).not.toBeNull();
+      await vi.waitFor(
+        () => {
+          expect(target.querySelector('.u-toast')).not.toBeNull();
+          expect(measured).toBe(true);
+        },
+        { timeout: 3000 },
+      );
+      handle.destroy();
+      await vi.waitFor(() => expect(target.querySelector('.u-toast')).toBeNull(), {
+        timeout: 3000,
+      });
+    } finally {
+      rectSpy.mockRestore();
+      vi.unstubAllGlobals();
+      target.remove();
+    }
   });
 });
 

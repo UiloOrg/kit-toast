@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-toast/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 短暂显示操作结果，支持类型、关闭、悬停暂停、堆叠与内联预览。
 
 - 分类：反馈

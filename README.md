@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-toast/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Briefly shows the result of an action with types, dismiss, hover pause, stacking and inline preview.
 
 - Category: Feedback

@@ -12,7 +12,6 @@
 短暂显示操作结果，支持类型、关闭、悬停暂停、堆叠与内联预览。
 
 - 分类：反馈
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-toast](https://github.com/UiloOrg/kit-toast)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/toast](https://uiloorg.github.io/kit/zh-CN/components/toast)
 

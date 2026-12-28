@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-toast",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Toast component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",

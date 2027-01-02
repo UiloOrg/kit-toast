@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/toast',
       category: { 'zh-CN': '反馈', 'en-US': 'Feedback' },
+      since: '1.0.1',
       examplesOrder: ['BasicDemo', 'StatesDemo', 'StackDemo', 'SubComponentsDemo'],
       readmeBanner: {
         light: '/brand/uilo-kit-lockup.svg',
